@@ -108,8 +108,8 @@ def terrain(size: float = 10.0, height: float = 1.0, resolution: int = 48, seed:
     y = np.zeros_like(x)
     for f in (1, 2, 3, 5):
         for _ in range(3):
-            a, p = rng.uniform(0, 2 * np.pi, 2)
-            y += np.sin(2 * np.pi * f * (x * np.cos(a) + z * np.sin(a)) + p) / f ** 1.3
+            turn, phase = rng.uniform(0, 2 * np.pi, 2)
+            y += np.sin(2 * np.pi * f * (x * np.cos(turn) + z * np.sin(turn)) + phase) / f ** 1.3
     y = (y - y.min()) / (y.max() - y.min()) * h
     base = -0.1 * h
     top = np.column_stack([(x.ravel() - 0.5) * s, y.ravel(), (z.ravel() - 0.5) * s])

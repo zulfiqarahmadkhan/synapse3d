@@ -159,7 +159,6 @@ def simulate_soft(scene: Scene, mesh: Mesh, duration: float = 3.0, pins: Pins = 
     finally:
         scene.evaluate(before)
     base = mesh.geometry
-    spread = np.asarray if isinstance(mesh, Rope) else base.lift
     skin = mesh.around if isinstance(mesh, Rope) else (lambda p: p)
     index = np.asarray(base.source) if isinstance(mesh, Rope) else None
     cache: dict[int, Geometry] = {}
@@ -172,7 +171,7 @@ def simulate_soft(scene: Scene, mesh: Mesh, duration: float = 3.0, pins: Pins = 
             if len(cache) > 8:
                 cache.clear()
             v = skin(frames[i] + (frames[i + 1] - frames[i]) * (x - i))
-            cache[key] = base.deformed(v[index] if index is not None else spread(v))
+            cache[key] = base.deformed(v[index] if index is not None else base.lift(v))
         return cache[key]
     return scene.timeline.schedule(NodeAction(mesh, d, "simulate_soft", lambda: {"geometry": shape}), at)
 

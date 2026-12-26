@@ -186,7 +186,7 @@ def compose(position: Array, quaternion: Array, scale: Array) -> Array:
     return m
 
 
-def decompose(m: Array) -> tuple[Array, Array, Array]:
+def decompose(m: NDArray[Any]) -> tuple[Array, Array, Array]:
     """Split a 4x4 matrix into position, quaternion and scale. Shear is dropped."""
     s = np.linalg.norm(m[:3, :3], axis=0)
     if np.linalg.det(m[:3, :3]) < 0:
@@ -197,7 +197,7 @@ def decompose(m: Array) -> tuple[Array, Array, Array]:
     return m[:3, 3].copy(), quat_from_matrix(np.column_stack([x, y, np.cross(x, y)])), s
 
 
-def transform_points(m: Array, points: Array) -> Array:
+def transform_points(m: NDArray[Any], points: Array) -> Array:
     """Apply a 4x4 matrix to an ``(n, 3)`` array."""
     return points @ m[:3, :3].T + m[:3, 3]
 
