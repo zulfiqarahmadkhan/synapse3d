@@ -1,18 +1,21 @@
 name: publish
-# Runs when a GitHub release is published. Uses PyPI trusted publishing, so no password or token is stored.
+# Runs when a version tag such as v0.3.0 is added, also through GitHub's release page.
+# Uses PyPI trusted publishing, so no password or token is stored.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: The tag must match the version in pyproject.toml
+        run: test "$GITHUB_REF_NAME" = "v$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
       - run: pip install build twine
       - run: python -m build && twine check --strict dist/*
       - uses: actions/upload-artifact@v4
@@ -31,3 +34,18 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+  release-page:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Make the release page if it does not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Synapse3D ${GITHUB_REF_NAME#v}" --generate-notes

@@ -38,11 +38,10 @@ skin, wax, varnish and velvet, surfaces with relief and puddles, fur, grass, tre
 | Bit-identical time scrubbing | Met, tested in random order over all action types |
 | Docstrings, type annotations, `LLM_GUIDE.md` | Met, enforced by a test and strict mypy |
 | Headless operation | Met on Windows 11, on an NVIDIA GPU and on the CPU software renderer |
-| **Headless Linux** | **Not verified.** No Linux machine was available. `.github/workflows/ci.yml` runs the full suite on Ubuntu with lavapipe, but it has not been run yet. |
+| Headless Linux | Met. `.github/workflows/ci.yml` runs the full suite on Ubuntu with the lavapipe software renderer, on Python 3.11 and 3.13. |
 
 ## Suggested next steps
 
-1. Run the CI workflow once to close the Linux criterion.
-2. Write bones and changing shapes to glTF. They work in pictures and videos (version 0.2), but are not exported.
-3. Convex decomposition for physics, so objects can fall into containers.
-4. A sound track option for video export.
+1. Write bones and changing shapes to glTF. They work in pictures and videos (version 0.2), but are not exported.
+2. Convex decomposition for physics, so objects can fall into containers.
+3. A sound track option for video export.
