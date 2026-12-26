@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapse3d"
+version = "0.3.0"
+description = "Declarative, AI-native 3D modeling, layout, animation and rendering for Python."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Zulfiqar Ahmad Khan" }]
+keywords = ["3d", "animation", "rendering", "path-tracing", "modeling", "webgpu", "gltf", "claude", "ai"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Topic :: Multimedia :: Graphics :: 3D Rendering",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pydantic>=2.0",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "manifold3d>=4.0",
+  "trimesh>=4.0",
+  "networkx>=3.0",
+  "pygfx>=0.18",
+  "wgpu>=0.33",
+  "imageio[ffmpeg]>=2.34",
+  "pillow>=10.0",
+  "fonttools>=4.40",
+]
+
+[project.urls]
+Homepage = "https://github.com/zulfiqarahmadkhan/synapse3d"
+Documentation = "https://github.com/zulfiqarahmadkhan/synapse3d/blob/main/LLM_GUIDE.md"
+Issues = "https://github.com/zulfiqarahmadkhan/synapse3d/issues"
+
+[project.optional-dependencies]
+physics = ["mujoco>=3.2"]
+dev = ["pytest>=8", "pytest-xdist>=3", "mypy>=1.8", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+include = ["synapse3d*"]
+
+[tool.setuptools.package-data]
+synapse3d = ["py.typed", "render/*.wgsl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: needs a WebGPU adapter (a software one is enough)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E741", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["synapse3d"]
+strict = true
+warn_return_any = false
+disallow_any_generics = false
+
+[[tool.mypy.overrides]]
+module = ["pygfx.*", "wgpu.*", "rendercanvas.*", "manifold3d.*", "trimesh.*", "scipy.*", "imageio.*", "imageio_ffmpeg.*", "mujoco.*", "fontTools.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

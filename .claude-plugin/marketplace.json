@@ -1,0 +1,13 @@
+{
+  "name": "synapse3d",
+  "description": "Make 3D scenes, pictures and videos with the Synapse3D Python library.",
+  "owner": { "name": "Zulfiqar Ahmad Khan" },
+  "plugins": [
+    {
+      "name": "synapse3d",
+      "source": "./plugin",
+      "description": "Teaches Claude to build, check, animate and render 3D scenes with Synapse3D.",
+      "category": "design"
+    }
+  ]
+}

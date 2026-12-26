@@ -1,0 +1,11 @@
+{
+  "name": "synapse3d",
+  "displayName": "Synapse3D",
+  "version": "0.3.0",
+  "description": "Teaches Claude to build, check, animate and render 3D scenes with the Synapse3D Python library.",
+  "author": { "name": "Zulfiqar Ahmad Khan" },
+  "homepage": "https://github.com/zulfiqarahmadkhan/synapse3d",
+  "repository": "https://github.com/zulfiqarahmadkhan/synapse3d",
+  "license": "MIT",
+  "keywords": ["3d", "animation", "rendering", "video", "gltf", "python"]
+}
